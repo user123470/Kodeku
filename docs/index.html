@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kodein: aplikasi coding untuk Android</title>
+<meta name="description" content="Aplikasi Android untuk ngoding dengan live preview, tombol syntax di atas keyboard, AI, dan kirim ke GitHub.">
+<style>
+:root{--bg:#eceff3;--ink:#14181f;--mut:#4a5366;--line:#c9d0db;--a:#f2b84b;--d:#14181f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,'Times New Roman',serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding:18px 0;font:700 19px system-ui,sans-serif}
+.hero{padding:36px 0 48px}
+h1{font:800 clamp(38px,9vw,64px)/1.05 system-ui,sans-serif;margin:0 0 18px;letter-spacing:-.02em}
+.lead{font-size:19px;color:var(--mut);max-width:34em;margin:0 0 26px}
+.btn{display:inline-block;background:var(--d);color:#fff;padding:14px 22px;border-radius:6px;font:600 17px system-ui,sans-serif;text-decoration:none}
+.btn:hover{background:#2a3347}
+.kb{margin:40px 0 0;background:var(--d);border-radius:10px 10px 0 0;padding:10px;display:flex;gap:6px;overflow-x:auto;font:16px ui-monospace,Menlo,monospace}
+.kb span{background:#2c3442;color:#e6e9ef;padding:9px 13px;border-radius:5px;flex:none}
+.kb span:first-child{background:var(--a);color:#1a1405;font-weight:700}
+.kbn{background:#1c222c;color:#c4cad6;font:14px system-ui,sans-serif;padding:10px 14px;border-radius:0 0 10px 10px;margin:0}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font:700 28px/1.2 system-ui,sans-serif;margin:0 0 20px}
+dl{margin:0}dt{font:700 18px system-ui,sans-serif;margin-top:20px}dd{margin:2px 0 0;color:var(--mut)}
+ol{padding-left:22px}li{margin:0 0 12px}
+code{font:15px ui-monospace,Menlo,monospace;background:#dde2ea;padding:1px 6px;border-radius:4px}
+footer{padding:30px 0 50px;color:var(--mut);font:15px system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="w">
+<header>Kodein</header>
+<main>
+<div class="hero">
+<h1>Ngoding dari HP tanpa layar penuh menu.</h1>
+<p class="lead">Kodein adalah aplikasi Android untuk ngoding. Ketik kode, lihat hasilnya langsung, minta AI memperbaiki, lalu kirim ke GitHub dengan satu tombol.</p>
+<a class="btn" id="dl" href="#">Unduh APK</a>
+<div class="kb" aria-hidden="true"><span>Tab</span><span>{}</span><span>()</span><span>[]</span><span>&lt;&gt;</span><span>""</span><span>;</span><span>=&gt;</span></div>
+<p class="kbn">Bar di atas keyboard: tombol Tab dan simbol yang susah dicari di keyboard HP.</p>
+</div>
+
+<section>
+<h2>Isi aplikasinya</h2>
+<dl>
+<dt>Kirim ke GitHub</dt><dd>Isi token dan nama repo sekali. Setelah itu tombol Deploy mengirim semua file ke repo. Kalau repo itu sudah tersambung ke Vercel atau GitHub Pages, situsmu ikut update.</dd>
+<dt>Live preview</dt><dd>Hasil HTML, CSS, dan JavaScript tampil saat kamu mengetik. Di layar lebar, kode dan preview berdampingan.</dd>
+<dt>Perbaiki kode</dt><dd>Tombol Perbaiki meminta AI membetulkan bug dan syntax error di file yang terbuka. Hasilnya bisa diurungkan.</dd>
+<dt>Bar simbol di atas keyboard</dt><dd>Kurung, kutip, titik koma, dan simbol lain ada di satu baris. Kurung dan kutip langsung berpasangan, kursor di tengahnya.</dd>
+<dt>Tombol Tab</dt><dd>Menyisipkan indentasi, atau menerima saran kode kalau ada.</dd>
+<dt>Saran kode lanjutan</dt><dd>Berhenti mengetik sebentar, saran muncul di atas bar simbol. Tekan Tab dan kodenya terketik sendiri. Pintasan seperti <code>!</code> untuk kerangka HTML jalan tanpa AI.</dd>
+<dt>AI yang paham proyekmu</dt><dd>Panel AI membaca semua file di proyek. Kalau jawabannya berisi kode, satu tombol menerapkannya ke file yang terbuka.</dd>
+</dl>
+</section>
+
+<section>
+<h2>Cara mulai</h2>
+<ol>
+<li>Unduh APK, izinkan install dari sumber luar kalau diminta, lalu buka Kodein. Proyek tersimpan di HP.</li>
+<li>Di Setelan, isi alamat API, model, dan API key kalau mau pakai AI. Boleh layanan apa saja yang kompatibel dengan format OpenAI.</li>
+<li>Di Setelan, isi token GitHub dan repo untuk tombol Deploy.</li>
+</ol>
+</section>
+
+<section>
+<h2>Yang perlu kamu tahu</h2>
+<p>API key dan token GitHub disimpan di penyimpanan aplikasi di HP-mu dan hanya dipakai untuk memanggil layanan yang kamu isi sendiri. Pakai token dengan izin sekecil mungkin, dan jangan bagikan HP yang masih menyimpannya.</p>
+</section>
+</main>
+<footer>Kodein, versi awal. Daftar fitur dan rencana ada di history.md pada repo.</footer>
+</div>
+<script>var h=location.hostname,p=location.pathname.split("/")[1];if(h.endsWith(".github.io")&&p)document.getElementById("dl").href="https://github.com/"+h.split(".")[0]+"/"+p+"/releases/latest";else document.getElementById("dl").textContent="Unduh APK (lihat Releases di repo)";</script>
+</body>
+</html>
