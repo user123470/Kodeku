@@ -1,0 +1,45 @@
+/* Lua runner (wasmoon). Needs the shared prelude first. */
+var lua = null;
+var factory = null;
+
+var PRELUDE = [
+  'print = function(...)',
+  '  local t = {}',
+  '  for i = 1, select("#", ...) do t[i] = tostring((select(i, ...))) end',
+  '  __out(table.concat(t, "\\t") .. "\\n")',
+  'end',
+  'io.write = function(...)',
+  '  local t = {}',
+  '  for i = 1, select("#", ...) do t[i] = tostring((select(i, ...))) end',
+  '  __out(table.concat(t))',
+  '  return io.stdout',
+  'end',
+  'io.read = function(fmt)',
+  '  fmt = tostring(fmt or "l")',
+  '  local s = __ask(""):await()',
+  '  if s == nil then return nil end',
+  '  if fmt:find("n") then return tonumber(s) end',
+  '  if fmt:find("L") then return s .. "\\n" end',
+  '  return s',
+  'end'
+].join('\n');
+
+function onInit(base) {
+  importScripts(base + 'wasmoon.js');
+  factory = new wasmoon.LuaFactory(base + 'glue.wasm');
+  return Promise.resolve();
+}
+
+function onRun(code) {
+  return factory.createEngine().then(function (engine) {
+    lua = engine;
+    lua.global.set('__out', function (s) { send('out', String(s)); });
+    lua.global.set('__ask', function () { return ask(''); });
+    return lua.doString(PRELUDE).then(function () { return lua.doString(code); }).then(function () {
+      send('done', 0);
+    }, function (e) {
+      send('err', errText(e).replace(/\[string "(?:[^"\\]|\\.)*"\]/g, 'main.lua') + '\n');
+      send('done', 1);
+    }).then(function () { try { lua.global.close(); } catch (e2) {} });
+  });
+}

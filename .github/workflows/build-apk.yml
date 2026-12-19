@@ -1,32 +1,100 @@
-name: Build APK
+name: Build & Release APK
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
 permissions:
   contents: write
+concurrency:
+  group: release-main
+  cancel-in-progress: false
 jobs:
-  build:
+  apk:
+    if: github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, 'chore(release):')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
-      - name: Build
-        run: gradle assembleDebug --no-daemon
+          java-version: 17
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Sync latest main
+        run: |
+          git checkout -B main
+          git fetch origin main
+          git rebase origin/main
+      - name: Bump version
+        id: bump
+        run: |
+          BUMP="${{ github.event.inputs.bump || 'auto' }}"
+          if [ "$BUMP" = "auto" ]; then
+            MSG="$(git log -1 --pretty=%B)"
+            if printf '%s' "$MSG" | grep -qE '^BREAKING[ -]CHANGE|^major(\(|:)|!:' || printf '%s' "$MSG" | grep -q 'BREAKING CHANGE'; then
+              BUMP=major
+            elif printf '%s' "$MSG" | grep -qE '^feat(\(|:)|^minor(\(|:)'; then
+              BUMP=minor
+            else
+              BUMP=patch
+            fi
+          fi
+          echo "Bumping version ($BUMP)"
+          node scripts/release.mjs bump "$BUMP"
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - run: chmod +x android/gradlew
+      - run: cd android && ./gradlew assembleDebug
+      - name: Package APK
+        id: apk
+        run: |
+          mkdir -p dist
+          VERSION="${{ steps.bump.outputs.version }}"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/pocket-code-v${VERSION}.apk"
+          node scripts/release.mjs finalize "dist/pocket-code-v${VERSION}.apk"
+          node scripts/release.mjs notes "$VERSION" "${{ steps.bump.outputs.code }}" "dist/pocket-code-v${VERSION}.apk" dist/release-notes.md
+          ls -lh dist
       - uses: actions/upload-artifact@v4
         with:
-          name: kodein-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
-      - name: Rilis
+          name: pocket-code-apk
+          path: dist/*.apk
+      - name: Commit version bump
+        run: |
+          git add package.json package-lock.json android/app/build.gradle README.md
+          if git diff --cached --quiet; then
+            echo "No version files changed"
+          else
+            git commit -m "chore(release): v${{ steps.bump.outputs.version }} [skip ci]"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk Kodein.apk
-          gh release delete latest --yes --cleanup-tag || true
-          gh release create latest Kodein.apk --target "$GITHUB_SHA" --title "Kodein APK terbaru" --notes "Unduh Kodein.apk lalu install di HP."
+          VERSION="${{ steps.bump.outputs.version }}"
+          TAG="v${VERSION}"
+          APK="dist/pocket-code-v${VERSION}.apk"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+            gh release edit "$TAG" --title "Pocket Code ${TAG}" --notes-file dist/release-notes.md
+          else
+            gh release create "$TAG" "$APK" \
+              --title "Pocket Code ${TAG}" \
+              --notes-file dist/release-notes.md \
+              --target "$(git rev-parse HEAD)"
+          fi

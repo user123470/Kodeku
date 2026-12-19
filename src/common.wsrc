@@ -1,0 +1,37 @@
+'use strict';
+/* Shared prelude for PocketIDE persistent runners (Python, SQL, Lua).
+   Worker -> page: {t:'out'|'err'|'in'|'clear'|'ready'|'done', s}
+   Page -> worker: {type:'init', base} | {type:'run', code} | {type:'line', s}
+   The language file that follows defines onInit(base) and onRun(code). */
+var waiters = [];
+var lines = [];
+var initFailed = false;
+var readyP = null;
+
+function send(t, s) { self.postMessage({ t: t, s: s }); }
+function ask(p) {
+  return new Promise(function (res) {
+    send('in', String(p == null ? '' : p));
+    if (lines.length) res(lines.shift()); else waiters.push(res);
+  });
+}
+function resetInput() { waiters = []; lines = []; }
+function errText(e) { return String(e && e.message ? e.message : e); }
+
+self.onmessage = function (ev) {
+  var d = ev.data;
+  if (d.type === 'init') {
+    readyP = Promise.resolve().then(function () { return onInit(d.base); }).then(
+      function () { send('ready', ''); },
+      function (e) { initFailed = true; send('err', 'Could not load the runtime: ' + errText(e) + '\n'); send('done', 1); }
+    );
+  } else if (d.type === 'run') {
+    Promise.resolve(readyP).then(function () {
+      if (initFailed) return;
+      resetInput();
+      return onRun(d.code);
+    }).catch(function (e) { send('err', errText(e) + '\n'); send('done', 1); });
+  } else if (d.type === 'line') {
+    if (waiters.length) waiters.shift()(d.s); else lines.push(d.s);
+  }
+};

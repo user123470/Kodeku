@@ -1,0 +1,7 @@
+{
+  "appId": "com.pocketcode.app",
+  "appName": "Pocket Code",
+  "webDir": "www",
+  "backgroundColor": "#1E1F22",
+  "android": { "allowMixedContent": false }
+}

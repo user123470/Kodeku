@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_open_folder"
+            android:icon="@drawable/ic_folder_open"
+            android:title="@string/nav_open_folder" />
+        <item
+            android:id="@+id/nav_new_file"
+            android:icon="@drawable/ic_new_file"
+            android:title="@string/nav_new_file" />
+        <item
+            android:id="@+id/nav_new_folder"
+            android:icon="@drawable/ic_new_folder"
+            android:title="@string/nav_new_folder" />
+        <item
+            android:id="@+id/nav_close_folder"
+            android:icon="@drawable/ic_close_folder"
+            android:title="@string/nav_close_folder" />
+    </group>
+
+    <item android:title="Appearance">
+        <menu>
+            <item
+                android:id="@+id/nav_theme"
+                android:icon="@drawable/ic_theme"
+                android:title="@string/nav_theme" />
+        </menu>
+    </item>
+
+</menu>

@@ -1,0 +1,47 @@
+/* SQL runner (sql.js / SQLite). Needs the shared prelude first. */
+var SQL = null;
+
+function onInit(base) {
+  importScripts(base + 'sql-wasm.js');
+  return initSqlJs({ locateFile: function (f) { return base + f; } }).then(function (s) { SQL = s; });
+}
+
+function cell(v) {
+  if (v === null || v === undefined) return 'NULL';
+  if (v instanceof Uint8Array) return '<blob ' + v.length + ' bytes>';
+  return String(v);
+}
+
+function table(cols, rows) {
+  var w = cols.map(function (c) { return c.length; });
+  var body = rows.map(function (r) {
+    return r.map(function (v, i) { var s = cell(v).replace(/\n/g, ' '); if (s.length > w[i]) w[i] = s.length; return s; });
+  });
+  function line(arr) { return arr.map(function (s, i) { return s + new Array(w[i] - s.length + 1).join(' '); }).join(' | '); }
+  var sep = w.map(function (n) { return new Array(n + 1).join('-'); }).join('-+-');
+  var out = [line(cols), sep];
+  body.forEach(function (r) { out.push(line(r)); });
+  return out.join('\n') + '\n(' + rows.length + (rows.length === 1 ? ' row)' : ' rows)') + '\n';
+}
+
+function onRun(code) {
+  var db = new SQL.Database();
+  var rc = 0, count = 0;
+  try {
+    var it = db.iterateStatements(code);
+    for (var stmt of it) {
+      count++;
+      var cols = stmt.getColumnNames();
+      var rows = [];
+      while (stmt.step()) rows.push(stmt.get());
+      if (cols.length) send('out', table(cols, rows) + '\n');
+      else send('out', 'OK\n');
+    }
+    if (count === 0) send('out', '(nothing to run)\n');
+  } catch (e) {
+    send('err', 'Error: ' + errText(e) + '\n');
+    rc = 1;
+  }
+  try { db.close(); } catch (e2) {}
+  send('done', rc);
+}
