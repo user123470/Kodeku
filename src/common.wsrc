@@ -1,5 +1,5 @@
 'use strict';
-/* Shared prelude for PocketIDE persistent runners (Python, SQL, Lua).
+/* Shared prelude for Kodeku persistent runners (Python, SQL, Lua).
    Worker -> page: {t:'out'|'err'|'in'|'clear'|'ready'|'done', s}
    Page -> worker: {type:'init', base} | {type:'run', code} | {type:'line', s}
    The language file that follows defines onInit(base) and onRun(code). */

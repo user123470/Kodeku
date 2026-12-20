@@ -1,4 +1,4 @@
-// Swing (.java) -> Pocket Code (.form.json) converter.
+// Swing (.java) -> Kodeku (.form.json) converter.
 // Phase 1: parse simple Swing desktop UI structure into a form model.
 // Returns { ok: true, form, report } or { ok: false, error }.
 import { newForm, newComponent } from './swing.js';

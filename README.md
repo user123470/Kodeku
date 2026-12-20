@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="docs/screenshots/icon.png" width="104" height="104" alt="Pocket Code app icon">
+  <img src="docs/screenshots/icon.png" width="104" height="104" alt="Kodeku app icon">
 </p>
 
-<h1 align="center">Pocket Code</h1>
+<h1 align="center">Kodeku</h1>
 
 <p align="center"><b>A real code editor for Android — with an IntelliJ IDEA–style interface.</b></p>
 
 <p align="center">
   <img alt="Android 5.1+" src="https://img.shields.io/badge/Android-5.1%2B-3DDC84?style=flat-square&logo=android&logoColor=white">
-  <img alt="Version 1.4.1" src="https://img.shields.io/badge/version-1.4.1-3574F0?style=flat-square">
+  <img alt="Version 1.4.0" src="https://img.shields.io/badge/version-1.4.0-3574F0?style=flat-square">
   <img alt="APK 12.8 MB" src="https://img.shields.io/badge/APK-12.8%20MB-6AAB73?style=flat-square">
   <img alt="No account needed" src="https://img.shields.io/badge/account-not%20required-9DA0A8?style=flat-square">
 </p>
@@ -16,7 +16,7 @@
 <p align="center"><i>Open a folder. Write code. Run it. Everything stays on your phone.</i></p>
 
 <p align="center">
-  <img src="docs/screenshots/feature-graphic.png" alt="Pocket Code — code anywhere" width="100%">
+  <img src="docs/screenshots/feature-graphic.png" alt="Kodeku — code anywhere" width="100%">
 </p>
 
 ---
@@ -44,13 +44,13 @@
 
 ## About this app
 
-Pocket Code turns your phone or tablet into a small IDE. Open any folder from device storage and you get a project tree, tabs, breadcrumbs, syntax highlighting, project-wide search and replace, and starter projects for 19 templates — with no account, no cloud and no import step. Your files stay exactly where they are.
+Kodeku turns your phone or tablet into a small IDE. Open any folder from device storage and you get a project tree, tabs, breadcrumbs, syntax highlighting, project-wide search and replace, and starter projects for 19 templates — with no account, no cloud and no import step. Your files stay exactly where they are.
 
 The interface follows IntelliJ IDEA's New UI: **Darcula** dark by default, **IntelliJ Light** when you want it, a compact header with project switcher and save/language status, accent tabs, breadcrumbs, a symbol key bar and a segmented status bar. The Inter and JetBrains Mono fonts are bundled locally in `www/fonts/`, so the interface loads no remote resources and works fully offline.
 
 On tablets and landscape screens (720 px and wider) a tool window rail opens the project tree, search, run, settings and the theme switch beside a docked project sidebar. On phones the layout is thumb-first: a slide-out project drawer, a six-item bottom bar whose panels open as bottom sheets, a floating Run button for HTML files, and full-screen dialogs. When the soft keyboard opens, the bottom bar and floating button hide and the symbol key bar stays above the keyboard.
 
-Pocket Code is made for editing real projects on Android. It does not bundle a compiler or download packages: it creates and edits the dependency and build files, and you build on your computer when you are ready.
+Kodeku is made for editing real projects on Android. It does not bundle a compiler or download packages: it creates and edits the dependency and build files, and you build on your computer when you are ready.
 
 ## Features
 
@@ -71,18 +71,32 @@ Pocket Code is made for editing real projects on Android. It does not bundle a c
 - **Hardware keyboards** — Ctrl+S, Ctrl+P, Ctrl+Shift+P, Ctrl+F, Ctrl+Shift+F/H, Ctrl+B, Ctrl+W, Ctrl+G, Ctrl+/, Alt+Up/Down to move a line, Shift+Alt+Down to duplicate it.
 - **No accounts, no telemetry** — No sign-up, no analytics, no ads. Files are never uploaded anywhere; anything leaving the app is only what you explicitly share or export.
 
+## AI assistant and GitHub (new)
+
+Both are opt-in. Open **AI & GitHub settings…** from the Project drawer or Search Everywhere, add your keys, and everything stays on the device.
+
+- **AI Assistant** (chat icon in the header): asks about your project. It sees the file list, the active file and your selection. Code in answers gets **Replace file / Insert / Copy** buttons.
+- **Fix with AI**: in the Problems panel or Search Everywhere. Sends the file plus lint problems, shows a red/green diff, and applies only after you tap **Apply fix** (undo still works).
+- **Inline AI suggestions**: pause typing and a ghost suggestion appears; press **Tab** (key bar or hardware keyboard) to accept. Turn it off in settings.
+- **GitHub** (home screen card, Project drawer, Search Everywhere): when GitHub is not connected, tapping it walks you through connecting (opens the GitHub token page, paste the token, it is verified). After that you can pick or create a repository and push.
+- **Push to GitHub**: commits only changed text files in one commit through the Git Data API. Never deletes remote files, never pushes `.env`, keystores, `key.properties`, binaries or files over 1 MB. Empty repos and missing branches are handled, and settings can create a new private repo. If the repo is connected to Vercel or GitHub Pages, it deploys automatically.
+- Providers: any OpenAI-compatible API, or Anthropic. Requests go through Capacitor's native HTTP, so there are no browser CORS limits.
+- Hardware **Tab** now accepts a suggestion, then expands Emmet, then accepts a completion, then indents. Before, it called a method that does not exist on the editor view.
+
+Source: `src/assistant.js`. Tests of the pure helpers and a mocked GitHub push pass locally.
+
 ## Download
 
-Pocket Code is not on Google Play yet. [**Download the latest APK**](https://github.com/KazIt64/PocketIDE/releases/latest) from GitHub Releases and install it on an Android 5.1+ device (you may need to allow installs from unknown sources).
+Kodeku is not on Google Play yet. [**Download the latest APK**](https://github.com/KazIt64/PocketIDE/releases/latest) from GitHub Releases and install it on an Android 5.1+ device (you may need to allow installs from unknown sources).
 
-Every push to `main` automatically bumps the version, builds `pocket-code-v<version>.apk`, commits the updated version files and README, and publishes a GitHub Release with the APK and generated release notes. Older builds and per-commit artifacts are available under the [Build & Release APK workflow](https://github.com/KazIt64/PocketIDE/actions/workflows/build-apk.yml).
+Every push to `main` automatically bumps the version, builds `kodeku-v<version>.apk`, commits the updated version files and README, and publishes a GitHub Release with the APK and generated release notes. Older builds and per-commit artifacts are available under the [Build & Release APK workflow](https://github.com/KazIt64/PocketIDE/actions/workflows/build-apk.yml).
 
-Current version: **1.4.1** (versionCode 19) · APK ~12.8 MB · Android 5.1+ (built against Android 15).
+Current version: **1.4.0** (versionCode 18) · APK ~12.8 MB · Android 5.1+ (built against Android 15).
 
 ## Permissions and privacy
 
-- **Files:** Pocket Code asks Android for access to the folder you pick with the system folder picker. It can only read and edit inside folders you have chosen. Files are not copied into a private app sandbox.
-- **Internet:** declared for the embedded WebView and for HTML/JavaScript previews that load remote resources. The interface itself makes no network requests: Inter and JetBrains Mono are bundled locally in `www/fonts/`. Pocket Code collects and sends no data.
+- **Files:** Kodeku asks Android for access to the folder you pick with the system folder picker. It can only read and edit inside folders you have chosen. Files are not copied into a private app sandbox.
+- **Internet:** declared for the embedded WebView and for HTML/JavaScript previews that load remote resources. The interface itself makes no network requests: Inter and JetBrains Mono are bundled locally in `www/fonts/`. Kodeku collects and sends no data.
 - **No ads, analytics or crash-reporting SDKs.**
 - The privacy policy is in [`docs/PRIVACY.md`](docs/PRIVACY.md), and a Play Store listing kit (copy, asset list and release checklist) lives in [`docs/STORE_LISTING.md`](docs/STORE_LISTING.md).
 - Screenshots use a sample project (`weather-app`) to show the editor.
@@ -104,7 +118,7 @@ On first launch there is no folder open: tap **Open folder…** on the welcome s
 Folder access needs the native plugin in `android/app/src/main/java/com/pocketcode/app/FolderPlugin.java` (Storage Access Framework), so it works in the Android app. The UI can still be loaded in a desktop browser for development, but folder actions show a message that the Android app is required.
 
 ### Starting a project
-With a folder open, tap the project name in the header and choose **New project**, or use **New project…** in the Project drawer or Search Everywhere. Enter a name, pick a template and tap **Create …**: Pocket Code creates the project folder, its starter files and the dependency/build files for that ecosystem, then opens the entry file:
+With a folder open, tap the project name in the header and choose **New project**, or use **New project…** in the Project drawer or Search Everywhere. Enter a name, pick a template and tap **Create …**: Kodeku creates the project folder, its starter files and the dependency/build files for that ecosystem, then opens the entry file:
 
 - **Web:** HTML website with linked CSS and JavaScript.
 - **Scripts:** Node.js, TypeScript, Python and PHP, with `package.json`, `tsconfig.json`, `requirements.txt` or `composer.json`.
@@ -123,7 +137,7 @@ Dependencies are declared in the project files, but the phone editor does not do
 - Ctrl+F opens find, Alt+Up/Down moves a line, Shift+Alt+Down duplicates it.
 
 ### Phone interface
-Pocket Code uses a touch-first layout below 720 px and a tablet/desktop layout from 720 px. Both expose the same commands.
+Kodeku uses a touch-first layout below 720 px and a tablet/desktop layout from 720 px. Both expose the same commands.
 
 - **Header** — project badge and name with a switcher arrow, save status and language (`Saved · JavaScript`, `Unsaved · HTML`), Problems badge (tap to open Problems), Find, Run, and all actions (⋯).
 - **Tabs** — a file-type color badge, accent underline on the active tab, and a close button.
@@ -148,7 +162,7 @@ Open a `.form.json` form file, tap **Design UI** on a `.java` file, or create a 
 - **Preview tab:** play the form interactively with real input, toggles, selection, slider movement, message dialogs and exit/restart. Preview and generated code are driven by the same form model.
 - **Generated code:** `<Name>.form.json` is the source of truth and `<Name>.java` is regenerated with every edit. The Java is plain Swing with no external dependencies and runs on a computer with `javac <Name>.java` then `java <Name>`. Form width/height describe the content area; the generated `JFrame` adds space for the title bar and borders.
 - **Import:** use **Import Swing .java…** in the Project drawer to convert an existing Swing window's layout into an editable `.form.json`.
-- **Limits:** the in-app preview covers the declarative actions above, not hand-written Java code. Pocket Code does not run Java on the phone; edit custom logic in the `.java` file and run it on a PC. If the form JSON is invalid, use **Edit as text** to repair it.
+- **Limits:** the in-app preview covers the declarative actions above, not hand-written Java code. Kodeku does not run Java on the phone; edit custom logic in the `.java` file and run it on a PC. If the form JSON is invalid, use **Edit as text** to repair it.
 
 ### Finding your way around
 - **Go to file…** (Ctrl+P) lists every file in the workspace, filtered by name or path, with nested paths shown.
@@ -184,7 +198,7 @@ Type an abbreviation (`sout`, `psvm`, `fori`, `clg`, `ifmain`, `cw`, `iferr`, `d
 ### Get the APK (no Android Studio needed)
 1. Push this folder to a new GitHub repo and enable Actions (workflow write permissions are needed so the release job can commit the version bump).
 2. Open the Actions tab and run **Build & Release APK** (it also runs on every push to `main`).
-3. Download the APK from the latest GitHub Release, or grab the `pocket-code-apk` archive from the workflow run artifacts.
+3. Download the APK from the latest GitHub Release, or grab the `kodeku-apk` archive from the workflow run artifacts.
 
 ### Automated releases and versioning
 The release workflow bumps the patch version by default on every push to `main`. Start a commit subject with `feat:` (or `minor:`) for a minor bump, `major:` or include `BREAKING CHANGE` for a major bump, or run the workflow manually and choose the bump type.
@@ -212,3 +226,7 @@ The script (`scripts/release.mjs`) updates `package.json`, `package-lock.json`, 
 - The app starts with no files and no built-in samples. Open a folder to start; files are saved as real files in that folder. Use **Import files** to bring files in and **Share current file** to send one out.
 
 </details>
+
+## Key bar follows the keyboard
+
+The symbol/Tab bar is now fixed above the on-screen keyboard (it used to sit at the bottom of the page and get covered). The activity uses `adjustResize`, Android 15+ gets an explicit keyboard inset, and the web layer also offsets the bar by the keyboard height as a fallback.

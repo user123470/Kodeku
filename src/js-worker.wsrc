@@ -1,5 +1,5 @@
 'use strict';
-/* PocketIDE terminal runner (JavaScript). Loaded as text and started inside a Web Worker.
+/* Kodeku terminal runner (JavaScript). Loaded as text and started inside a Web Worker.
    Worker -> page: {t:'out'|'err'|'in'|'clear'|'done', s}
    Page -> worker: {type:'run', code} | {type:'line', s} */
 var EXIT = {};

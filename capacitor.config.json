@@ -1,7 +1,14 @@
 {
   "appId": "com.pocketcode.app",
-  "appName": "Pocket Code",
+  "appName": "Kodeku",
   "webDir": "www",
   "backgroundColor": "#1E1F22",
-  "android": { "allowMixedContent": false }
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
 }

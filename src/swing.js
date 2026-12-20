@@ -264,8 +264,8 @@ export function starterSwingForm() {
   status.name = 'statusLabel'; status.text = 'Ready'; status.w = 300; f.components.push(status);
   f.height = 240;
   btn.actions = [
-    { type: 'setText', target: status.id, text: 'Hello from Pocket Code!' },
-    { type: 'message', message: 'Hello from Pocket Code!' }
+    { type: 'setText', target: status.id, text: 'Hello from Kodeku!' },
+    { type: 'message', message: 'Hello from Kodeku!' }
   ];
   return f;
 }

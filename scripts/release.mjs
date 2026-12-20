@@ -122,7 +122,7 @@ function cmdNotes(version, code, apkPath, outFile) {
   const hasPlayStore = commits.some(c => /play.*store|store.*readiness/i.test(c));
 
   const lines = [
-    `**Pocket Code v${version}** (versionCode ${code}) · Android 5.1+ · APK ${mb} MB`,
+    `**Kodeku v${version}** (versionCode ${code}) · Android 5.1+ · APK ${mb} MB`,
     '',
     "### What's New",
     ''
@@ -132,11 +132,11 @@ function cmdNotes(version, code, apkPath, outFile) {
     lines.push(
       '#### Swing GUI Importer (Java → Visual Designer)',
       '',
-      'Import existing Java Swing `.java` files and edit them visually in Pocket Code:',
+      'Import existing Java Swing `.java` files and edit them visually in Kodeku:',
       '',
-      '1. Open a folder in Pocket Code',
+      '1. Open a folder in Kodeku',
       '2. Tap **Import Swing (.java)…** in the drawer',
-      '3. Select your `.java` file — Pocket Code creates a `.form.json` + `.java` pair',
+      '3. Select your `.java` file — Kodeku creates a `.form.json` + `.java` pair',
       '4. Open the `.form.json` → tap **Design UI** to edit visually',
       '5. Changes auto-regenerate the `.java` file (round-trip)',
       '',

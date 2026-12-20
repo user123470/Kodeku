@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pocketcode1t')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
-<title>Pocket Code</title>
+<title>Kodeku</title>
 <link rel="apple-touch-icon" href="logo.png">
-<meta name="description" content="Pocket Code is a mobile code editor for Android: project folders, tabs, syntax highlighting, find and replace, templates, command palette and a symbol key bar.">
-<meta name="claude:search" content="Pocket Code is a mobile code editor that works like VS Code but looks like a JetBrains IDE. It has a project file drawer, tabs, line numbers, syntax highlighting, find, a symbol key bar above the keyboard, and a Run panel for JavaScript and HTML. Dark and light themes. Similar to WebStorm, Fleet or Acode.">
+<meta name="description" content="Kodeku is a mobile code editor for Android: project folders, tabs, syntax highlighting, find and replace, templates, command palette and a symbol key bar.">
+<meta name="claude:search" content="Kodeku is a mobile code editor that works like VS Code but looks like a JetBrains IDE. It has a project file drawer, tabs, line numbers, syntax highlighting, find, a symbol key bar above the keyboard, and a Run panel for JavaScript and HTML. Dark and light themes. Similar to WebStorm, Fleet or Acode.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" href="logo.png">
 <style>
@@ -460,8 +460,8 @@ body.o .scrim{opacity:1;pointer-events:auto}body.o .dr{transform:none}
   .tin input{font-size:13px}
 }
 @media (max-width:719px){
-  body{min-height:100dvh;height:auto;padding-bottom:calc(56px + env(safe-area-inset-bottom,0px));overflow-y:auto}
-  body.kbd-open{padding-bottom:env(safe-area-inset-bottom,0px)}
+  body{min-height:100dvh;height:auto;padding-bottom:calc(56px + 56px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+  body.kbd-open{padding-bottom:56px}
   .sb,.nav{display:none}
   .ed{border-radius:0}
   .top{padding:0 4px;gap:2px}
@@ -474,7 +474,9 @@ body.o .scrim{opacity:1;pointer-events:auto}body.o .dr{transform:none}
   body.runfloat-on main.ed{padding-bottom:60px}
   body.runfloat-on .rn{padding-bottom:60px}
   body.kbd-open.runfloat-on main.ed,body.kbd-open.runfloat-on .rn{padding-bottom:0}
-  .keys{display:flex}
+  .keys{display:flex;position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom,0px) + var(--kbh,0px));z-index:30;box-shadow:0 -2px 10px rgba(0,0,0,.2)}
+  .keys[hidden]{display:none}
+  body.kbd-open .keys{bottom:var(--kbh,0px)}
   .keys button{min-width:40px;height:38px}
   .tabs{min-height:40px}
   .tab{height:40px;padding:0 4px 0 10px}
@@ -941,6 +943,7 @@ input.swrange:disabled{cursor:default}
 <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 2L2 22h20z"/><path d="M12 9v6m0 4h.01"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
 <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2h9v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17.5z"/><path d="M3.5 8.5v7.5a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5v-7.5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v10H9.5L5 19v-3.5H4z"/></symbol>
 <symbol id="i-git-branch" viewBox="0 0 24 24"><path d="M6 3v12M18 3v12M6 3h12"/><circle cx="6" cy="3" r="3"/><circle cx="18" cy="15" r="3"/></symbol>
 <symbol id="i-file-code" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M10 12l-2 2 2 2"/><path d="M14 18l2-2-2-2"/></symbol>
 <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
@@ -988,6 +991,8 @@ input.swrange:disabled{cursor:default}
       <button id="izb" hidden><svg class="mi" aria-hidden="true"><use href="#i-import"/></svg>Import zip…</button>
       <button id="iswb" hidden><svg class="mi" aria-hidden="true"><use href="#i-import"/></svg>Import Swing .java…</button>
       <button id="ezb"><svg class="mi" aria-hidden="true"><use href="#i-export"/></svg>Export zip…</button>
+      <button id="ghb"><svg class="mi" aria-hidden="true"><use href="#i-git-branch"/></svg>GitHub…</button>
+      <button id="aib"><svg class="mi" aria-hidden="true"><use href="#i-chat"/></svg>AI &amp; GitHub settings…</button>
     </div>
     <div class="dag">
       <button id="sb"><svg class="mi" aria-hidden="true"><use href="#i-share"/></svg>Share current file</button>
@@ -1002,7 +1007,7 @@ input.swrange:disabled{cursor:default}
       <span class="hdr-badge" id="hdrBadge"><svg aria-hidden="true"><use href="#i-folder-open"/></svg></span>
       <div class="hdr-proj-info">
         <div class="hdr-proj-name">
-          <span id="hdrProjName">Pocket Code</span>
+          <span id="hdrProjName">Kodeku</span>
           <button id="hdrProjSwitch" aria-label="Switch project" aria-expanded="false"><svg aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
         </div>
         <div class="hdr-proj-status" id="hdrProjStatus">
@@ -1018,6 +1023,7 @@ input.swrange:disabled{cursor:default}
     </button>
   </div>
   <div class="hdr-right">
+    <button id="hdrAI" aria-label="AI assistant" title="AI assistant"><svg aria-hidden="true"><use href="#i-chat"/></svg></button>
     <button id="hdrFind" aria-label="Find in file" title="Find in file"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
     <button id="hdrRun" class="go" aria-label="Run file" title="Run file" disabled><svg aria-hidden="true"><use href="#i-play"/></svg></button>
     <button id="hdrMore" aria-label="All actions" title="All actions"><svg aria-hidden="true"><use href="#i-dots"/></svg></button>
@@ -1044,7 +1050,7 @@ input.swrange:disabled{cursor:default}
 <div class="bn" id="bn" hidden><span id="bt"></span><button id="bb">Reload</button><button id="bx" aria-label="Dismiss">×</button></div>
 <main class="ed"><div id="ed"></div><div class="dsg" id="designer" hidden></div><div class="empty" id="emp" hidden>
   <img class="elogo" src="logo.png" alt="" aria-hidden="true">
-  <b>Welcome to Pocket Code</b>
+  <b>Welcome to Kodeku</b>
   <p id="empSubtitle">Open a folder to start editing, or create a new project from a template.</p>
   <div class="emp-actions">
     <button id="of2" class="pri">Open folder…</button>

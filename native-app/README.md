@@ -1,6 +1,6 @@
-# Pocket Code - Native Android App
+# Kodeku - Native Android App
 
-This is the native Android version of Pocket Code - a lightweight code editor for Android phones.
+This is the native Android version of Kodeku - a lightweight code editor for Android phones.
 
 ## Features
 

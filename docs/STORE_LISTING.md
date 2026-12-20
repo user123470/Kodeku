@@ -1,13 +1,13 @@
 # Google Play listing kit
 
-Copy-paste values for the Play Console. Pocket Code is not published yet; this tracks the listing copy and the assets in `docs/screenshots/`.
+Copy-paste values for the Play Console. Kodeku is not published yet; this tracks the listing copy and the assets in `docs/screenshots/`.
 
 ## Store listing text
 
 **App name** (max 30 characters)
 
 ```
-Pocket Code: Code Editor
+Kodeku: Code Editor
 ```
 
 **Short description** (max 80 characters)
@@ -19,7 +19,7 @@ A real code editor for Android with an IntelliJ IDEA look.
 **Full description** (max 4000 characters)
 
 ```
-Pocket Code turns your phone or tablet into a small IDE. Open any folder from device storage and you get a project tree, tabs, breadcrumbs, syntax highlighting, project-wide search and replace, and starter templates for 18 languages — with no account, no cloud and no import step. Your files stay exactly where they are.
+Kodeku turns your phone or tablet into a small IDE. Open any folder from device storage and you get a project tree, tabs, breadcrumbs, syntax highlighting, project-wide search and replace, and starter templates for 18 languages — with no account, no cloud and no import step. Your files stay exactly where they are.
 
 The interface follows IntelliJ IDEA's New UI: Darcula dark by default, IntelliJ Light when you want it, a full-width toolbar, flat accent tabs, breadcrumbs, and a segmented status bar. On tablets and landscape screens a tool window rail opens the project tree, search, run, settings and the theme switch. On phones the layout stays thumb-friendly, with a symbol key bar above the keyboard and full-screen dialogs.
 
@@ -45,7 +45,7 @@ FEATURES
 
 • No accounts, no ads, no analytics. Files are never uploaded anywhere; anything leaving the app is only what you explicitly share or export.
 
-Pocket Code edits real projects but does not bundle compilers or download packages. It creates and edits the build files; build on a computer when you are ready.
+Kodeku edits real projects but does not bundle compilers or download packages. It creates and edits the build files; build on a computer when you are ready.
 ```
 
 **Category:** Tools (suggested)

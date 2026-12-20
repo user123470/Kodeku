@@ -24,7 +24,7 @@ export const TEMPLATES = [
 </head>
 <body>
   <main class="page">
-    <h1>Hello, Pocket Code!</h1>
+    <h1>Hello, Kodeku!</h1>
     <p>Edit <code>index.html</code>, <code>css/style.css</code> and <code>js/script.js</code>.</p>
     <button id="greet">Click me</button>
     <p id="out" aria-live="polite"></p>
@@ -179,7 +179,7 @@ app.listen(port, () => {
   language: string;
 };
 
-const user: User = { name: 'Pocket Code', language: 'TypeScript' };
+const user: User = { name: 'Kodeku', language: 'TypeScript' };
 
 function greet(value: User): string {
   return 'Hello, ' + value.name + '! You are writing ' + value.language + '.';
@@ -214,7 +214,7 @@ def greet(project: Project) -> str:
 
 
 def main() -> None:
-    project = Project(name="Pocket Code", language="Python")
+    project = Project(name="Kodeku", language="Python")
     print(greet(project))
 
 
@@ -236,7 +236,7 @@ if __name__ == "__main__":
     files: {
       'composer.json': `{
   "name": "example/my-project",
-  "description": "A Pocket Code PHP project",
+  "description": "A Kodeku PHP project",
   "type": "project",
   "require": {
     "php": ">=8.2"
@@ -252,7 +252,7 @@ function greet(string $name): string
     return "Hello, " . $name . "!";
 }
 
-echo greet("Pocket Code") . PHP_EOL;
+echo greet("Kodeku") . PHP_EOL;
 `
     }
   },
@@ -311,7 +311,7 @@ echo greet("Pocket Code") . PHP_EOL;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println(greet("Pocket Code"));
+        System.out.println(greet("Kodeku"));
     }
 
     static String greet(String name) {
@@ -328,7 +328,7 @@ import org.junit.jupiter.api.Test;
 class MainTest {
     @Test
     void greetsByName() {
-        assertEquals("Hello, Pocket Code!", Main.greet("Pocket Code"));
+        assertEquals("Hello, Kodeku!", Main.greet("Kodeku"));
     }
 }
 `
@@ -346,9 +346,9 @@ class MainTest {
       'Main.java': generateJava(swingStarter),
       'README.md': `# Java Swing GUI
 
-A standard Java Swing window built with the Pocket Code form designer.
+A standard Java Swing window built with the Kodeku form designer.
 
-- \`Main.form.json\` is the form model. Edit it visually in Pocket Code with **Design UI** and try it with **Run**.
+- \`Main.form.json\` is the form model. Edit it visually in Kodeku with **Design UI** and try it with **Run**.
 - \`Main.java\` is generated from the form with no external dependencies.
 
 ## Run on a computer
@@ -399,7 +399,7 @@ tasks.test {
 fun greet(name: String): String = "Hello, " + name + "!"
 
 fun main() {
-    println(greet("Pocket Code"))
+    println(greet("Kodeku"))
 }
 `
     }
@@ -415,7 +415,7 @@ fun main() {
       'main.c': `#include <stdio.h>
 
 int main(void) {
-    puts("Hello, Pocket Code!");
+    puts("Hello, Kodeku!");
     return 0;
 }
 `,
@@ -451,7 +451,7 @@ std::string greet(const std::string& name) {
 }
 
 int main() {
-    std::cout << greet("Pocket Code") << '\\n';
+    std::cout << greet("Kodeku") << '\\n';
     return 0;
 }
 `,
@@ -488,7 +488,7 @@ clean:
   </PropertyGroup>
 </Project>
 `,
-      'Program.cs': `var name = "Pocket Code";
+      'Program.cs': `var name = "Kodeku";
 Console.WriteLine(Greet(name));
 
 static string Greet(string value) => "Hello, " + value + "!";
@@ -515,7 +515,7 @@ edition = "2021"
 }
 
 fn main() {
-    println!("{}", greet("Pocket Code"));
+    println!("{}", greet("Kodeku"));
 }
 `
     }
@@ -541,7 +541,7 @@ func greet(name string) string {
 }
 
 func main() {
-\tfmt.Println(greet("Pocket Code"))
+\tfmt.Println(greet("Kodeku"))
 }
 `
     }
@@ -601,7 +601,7 @@ ORDER BY name;
     run: 'Open data.json and edit the values.',
     files: {
       'data.json': `{
-  "app": "Pocket Code",
+  "app": "Kodeku",
   "version": 1,
   "features": ["editor", "search", "projects"],
   "settings": {
@@ -621,7 +621,7 @@ ORDER BY name;
     run: 'Open config.yml and edit the values.',
     files: {
       'config.yml': `app:
-  name: Pocket Code
+  name: Kodeku
   version: 1
 
 editor:
@@ -646,7 +646,7 @@ features:
     files: {
       'document.xml': `<?xml version="1.0" encoding="UTF-8"?>
 <project>
-  <name>Pocket Code</name>
+  <name>Kodeku</name>
   <language>XML</language>
   <items>
     <item id="1">Read</item>
@@ -664,7 +664,7 @@ features:
     main: 'notes.txt',
     run: 'Open notes.txt and start writing.',
     files: {
-      'notes.txt': `Pocket Code notes
+      'notes.txt': `Kodeku notes
 
 - 
 `

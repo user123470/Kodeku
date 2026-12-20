@@ -1,16 +1,16 @@
-# Pocket Code — Privacy Policy
+# Kodeku — Privacy Policy
 
 **Effective date:** December 2026  
-**App:** Pocket Code (package `com.pocketcode.app`)  
+**App:** Kodeku (package `com.pocketcode.app`)  
 **Developer:** AlmarezIT
 
 ## Introduction
 
-Pocket Code ("we", "our", "the app") is a code editor for Android. This privacy policy explains what information we collect, how we use it, and your choices. In short: **we collect no personal data, we have no accounts, we run no analytics, and we show no ads.**
+Kodeku ("we", "our", "the app") is a code editor for Android. This privacy policy explains what information we collect, how we use it, and your choices. In short: **we collect no personal data, we have no accounts, we run no analytics, and we show no ads.**
 
 ## Information we collect
 
-Pocket Code does **not** collect, store, or transmit any personal data about you or your device. There is no sign-up, no login, and no user account.
+Kodeku does **not** collect, store, or transmit any personal data about you or your device. There is no sign-up, no login, and no user account.
 
 The only data the app ever touches is the source code and project files **you choose to open**, and those files stay on your device:
 
@@ -20,11 +20,11 @@ The only data the app ever touches is the source code and project files **you ch
 
 ## Network access
 
-Pocket Code declares the `INTERNET` permission for one reason only:
+Kodeku declares the `INTERNET` permission for one reason only:
 
 - **HTML/JavaScript preview.** When you preview an HTML page, it may load remote resources (images, scripts, stylesheets) referenced in your code, exactly as a browser would. Those requests are made by the preview WebView, not by the app itself, and we do not see or log them.
 
-The app's interface fonts (Inter and JetBrains Mono) are bundled inside the app and loaded locally, so the UI makes no network requests of its own. Apart from previews loading resources referenced in your code, Pocket Code sends no telemetry and contacts no server.
+The app's interface fonts (Inter and JetBrains Mono) are bundled inside the app and loaded locally, so the UI makes no network requests of its own. Apart from previews loading resources referenced in your code, Kodeku sends no telemetry and contacts no server.
 
 ## Sharing and exporting
 
@@ -37,7 +37,7 @@ You control the destination in each case.
 
 ## Children
 
-Pocket Code is not directed at children under 13 and does not knowingly collect any personal data from anyone.
+Kodeku is not directed at children under 13 and does not knowingly collect any personal data from anyone.
 
 ## Your rights
 

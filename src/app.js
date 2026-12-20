@@ -1,10 +1,11 @@
 import {EditorView,keymap,lineNumbers,highlightActiveLine,highlightActiveLineGutter,drawSelection,placeholder,Decoration,WidgetType,ViewPlugin} from '@codemirror/view';
-import {EditorState,StateField,Prec,Compartment} from '@codemirror/state';
+import {EditorState,StateField,StateEffect,Prec,Compartment} from '@codemirror/state';
 import {sug} from './sug.mjs';
+import {initAssistant,aiSugExt,aiCommands,fixButton,ghConnected,openGitHub,openChat} from './assistant.js';
 import {SN,expand} from './snip.mjs';
 import {defaultKeymap,history,historyKeymap,undo,redo,indentWithTab,toggleComment,moveLineUp,moveLineDown,copyLineDown} from '@codemirror/commands';
 import {syntaxHighlighting,HighlightStyle,indentOnInput,bracketMatching,foldGutter,foldKeymap,codeFolding,syntaxTree} from '@codemirror/language';
-import {closeBrackets,closeBracketsKeymap,autocompletion,completionKeymap} from '@codemirror/autocomplete';
+import {closeBrackets,closeBracketsKeymap,autocompletion,completionKeymap,completionStatus,acceptCompletion} from '@codemirror/autocomplete';
 import {search,highlightSelectionMatches,setSearchQuery,SearchQuery,findNext,findPrevious,replaceNext,replaceAll,getSearchQuery} from '@codemirror/search';
 import {linter} from '@codemirror/lint';
 import {tags as t} from '@lezer/highlight';
@@ -356,6 +357,8 @@ function renderWelcomeDashboard(){
       {label:'Open folder…',icon:'📂',run:pickFolder},
       {label:'New project…',icon:'🆕',run:()=>openNewProject()},
       {label:'Open file…',icon:'📄',run:()=>{toast('Open file from the Project drawer')}},
+      {label:'GitHub…',icon:'🐙',go:ghConnected()?'Open':'Connect',run:openGitHub},
+      {label:'AI Assistant…',icon:'🤖',go:'Open',run:()=>openChat()},
       {label:'Settings…',icon:'⚙️',run:openSettings}
     ];
     for(const it of items){
@@ -366,7 +369,7 @@ function renderWelcomeDashboard(){
         '</div>'+
         '<div class="emp-card-name">'+it.label+'</div>'+
         '<div class="emp-card-actions">'+
-        '<button aria-label="'+it.label+'">Go</button>'+
+        '<button aria-label="'+it.label+'">'+(it.go||'Go')+'</button>'+
         '</div>';
       const btn=card.querySelector('button');
       btn.onclick=e=>{e.stopPropagation();it.run();};
@@ -425,9 +428,10 @@ function accept(v){
   v.dispatch({changes:{from:g.from,to:g.to,insert:g.text},selection:{anchor:g.from+g.cur},userEvent:'input.accept',scrollIntoView:true});
   return true;
 }
+const setGhost=StateEffect.define();
 const sgF=StateField.define({
   create:()=>null,
-  update:(v,tr)=>tr.docChanged?(tr.isUserEvent('input')&&!tr.isUserEvent('input.accept')?sug(tr.state,kind(S.active)):null):(tr.selection?null:v),
+  update:(v,tr)=>{for(const e of tr.effects)if(e.is(setGhost))return e.value;return tr.docChanged?(tr.isUserEvent('input')&&!tr.isUserEvent('input.accept')?sug(tr.state,kind(S.active)):null):(tr.selection?null:v)},
   provide:f=>EditorView.decorations.from(f,g=>{
     if(!g)return Decoration.none;const w=new Ghost(g.text);
     return Decoration.set([g.to>g.at?Decoration.replace({widget:w}).range(g.at,g.to):Decoration.widget({widget:w,side:1}).range(g.at)]);
@@ -475,14 +479,12 @@ const keyF=Prec.highest(keymap.of([
   {key:'Alt-ArrowUp',run:moveLineUp},
   {key:'Alt-ArrowDown',run:moveLineDown},
   {key:'Shift-Alt-ArrowDown',run:copyLineDown},
-  {key:'Tab',run:()=>{
-    const view=window.pcView;
-    if(view){
-      const emmet=view.plugin(emmetExpand);
-      if(emmet&&emmet.expandAtCursor())return true;
-      view.execCommand('autocomplete');
-    }
-    return true;
+  {key:'Tab',run:v=>{
+    if(accept(v))return true;
+    const emmet=v.plugin(emmetExpand);
+    if(emmet&&emmet.expandAtCursor())return true;
+    if(completionStatus(v.state)==='active'&&acceptCompletion(v))return true;
+    return indentWithTab.run(v);
   }}
 ]));
 // ---- Tab and Thunder button clicks ----
@@ -885,6 +887,7 @@ const ext=n=>[keyF,EditorView.contentAttributes.of({'aria-label':'Code editor: '
  kind(n)==='html'||kind(n)==='xml'?htmlAttrAutocomplete:[],
  kind(n)==='css'?cssAutocomplete:[],
  kind(n)==='html'||kind(n)==='xml'?emmetExpand:[],
+ aiSugExt,
  EditorView.updateListener.of(u=>{if(u.docChanged&&S.active){if(!V.dirty.has(S.active)){V.dirty.add(S.active);tabState()}sv()}if(u.selectionSet||u.docChanged)status(u.state)})];
 const empty=()=>EditorState.create({doc:'',extensions:[theme,EditorState.readOnly.of(true),EditorView.editable.of(false),EditorView.contentAttributes.of({'aria-label':'Code editor, no file open'}),placeholder(V.mode==='folder'?'Select a file from the Project drawer, or create one.':'No folder open. Use Open folder… to choose a folder on your phone.')]});
 const view=new EditorView({parent:$('#ed'),state:empty()});
@@ -2073,6 +2076,7 @@ function paletteCommands(){
     {label:'Switch theme',keywords:'dark light',run:()=>$('#tg').click()}
   );
   if(folder)list.push({label:'Open folder…',run:pickFolder});
+  list.push(...aiCommands(file,folder));
   return list;
 }
 function renderPalette(){
@@ -3463,6 +3467,7 @@ function updateKeyboardState(){
   if(!kb&&!isEditableEl(document.activeElement))baseViewportH=Math.max(baseViewportH,h);
   if(vv){
     document.documentElement.style.height=h+'px';
+    document.documentElement.style.setProperty('--kbh',Math.max(0,Math.round(window.innerHeight-h-vv.offsetTop))+'px');
     if(kb)scrollTo(0,0);
   }
 }
@@ -3840,6 +3845,7 @@ function openProblemsSheet(){
 }
 function renderProblemsSheet(problems, content){
   content.innerHTML = '';
+  if(S.active) content.appendChild(fixButton());
   if(!problems.length){ emptySheet(content, S.active ? 'No problems found' : 'Open a file first'); return; }
   for(const p of problems){
     const row = document.createElement('button');
@@ -4023,3 +4029,11 @@ function initEventListeners(){
   updateBottomBarVisibility();
   initEventListeners();
 })();
+
+// ---- AI assistant + GitHub (src/assistant.js) ----
+initAssistant({
+  view:()=>view,S,V,docText,workspaceFiles,readIndexed,toast,base,kind,getProblems,
+  openSheetContent,closeAllSheets,drawer,
+  getGhost:st=>st.field(sgF),
+  setGhost:(v,g)=>v.dispatch({effects:setGhost.of(g)})
+});

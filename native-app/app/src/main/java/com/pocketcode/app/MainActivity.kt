@@ -367,7 +367,7 @@ class MainActivity : AppCompatActivity() {
         projectFiles.clear()
         projectRecyclerView.adapter?.notifyDataSetChanged()
         editorText.text = ""
-        title = "Pocket Code"
+        title = "Kodeku"
         sharedPreferences.edit().remove("last_folder_uri").apply()
         syncModeUI()
     }
