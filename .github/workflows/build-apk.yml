@@ -1,7 +1,7 @@
 name: Build & Release APK
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   workflow_dispatch:
     inputs:
       bump:
@@ -33,11 +33,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - name: Sync latest main
+      - name: Sync latest branch
         run: |
-          git checkout -B main
-          git fetch origin main
-          git rebase origin/main
+          BR="${GITHUB_REF_NAME}"
+          git checkout -B "$BR"
+          git fetch origin "$BR"
+          git rebase "origin/$BR"
       - name: Bump version
         id: bump
         run: |
@@ -73,14 +74,23 @@ jobs:
           name: kodeku-apk
           path: dist/*.apk
       - name: Commit version bump
+        id: commit
         run: |
-          git add package.json package-lock.json android/app/build.gradle README.md
+          BR="${GITHUB_REF_NAME}"
+          FILES=""
+          for f in package.json package-lock.json android/app/build.gradle README.md; do
+            [ -f "$f" ] && FILES="$FILES $f"
+          done
+          git add $FILES
           if git diff --cached --quiet; then
             echo "No version files changed"
           else
             git commit -m "chore(release): v${{ steps.bump.outputs.version }} [skip ci]"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            if git pull --rebase origin "$BR" && git push origin "HEAD:$BR"; then
+              echo "pushed=1" >> "$GITHUB_OUTPUT"
+            else
+              echo "::warning::Could not push the version bump. Check Settings > Actions > General > Workflow permissions (Read and write). The APK is still released."
+            fi
           fi
       - name: Publish GitHub Release
         env:
@@ -89,6 +99,8 @@ jobs:
           VERSION="${{ steps.bump.outputs.version }}"
           TAG="v${VERSION}"
           APK="dist/kodeku-v${VERSION}.apk"
+          TARGET="$GITHUB_SHA"
+          if [ "${{ steps.commit.outputs.pushed }}" = "1" ]; then TARGET="$(git rev-parse HEAD)"; fi
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$APK" --clobber
             gh release edit "$TAG" --title "Kodeku ${TAG}" --notes-file dist/release-notes.md
@@ -96,5 +108,5 @@ jobs:
             gh release create "$TAG" "$APK" \
               --title "Kodeku ${TAG}" \
               --notes-file dist/release-notes.md \
-              --target "$(git rev-parse HEAD)"
+              --target "$TARGET"
           fi
